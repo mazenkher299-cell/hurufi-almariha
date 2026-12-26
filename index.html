@@ -236,10 +236,11 @@
 
     .brand-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 16px;
       font-weight: 900;
       line-height: 1.15;
       color: var(--text);
+      white-space: nowrap;
     }
     .brand-sub {
       margin: 2px 0 0;
@@ -953,6 +954,145 @@
       50% { transform: scale(1.08); }
     }
     .speaking-pulse { animation: speakingPulse 0.45s ease-in-out infinite; }
+
+    /* Miss Nada Voice Studio */
+    .studio-modal-card {
+      max-width: 540px;
+      gap: 12px;
+      padding: 16px 14px;
+    }
+    .studio-vol-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .studio-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .vol-slider {
+      flex: 1;
+      height: 10px;
+      accent-color: var(--sky);
+      cursor: pointer;
+    }
+    .studio-cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .studio-cat-btn {
+      font-family: inherit;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .studio-cat-btn.active {
+      background: var(--rose);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 3px 0 var(--rose-dark);
+    }
+    .studio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding: 2px 2px 6px;
+    }
+    .studio-row {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .studio-row.has-custom {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .studio-row-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .studio-row-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .studio-row-script {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .studio-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.14);
+      color: var(--muted);
+    }
+    .studio-badge.custom {
+      background: rgba(16, 185, 129, 0.18);
+      color: #047857;
+    }
+    .studio-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .studio-act-btn {
+      font-family: inherit;
+      border: 0;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .rec-pulse {
+      animation: recBlink 0.8s ease-in-out infinite;
+    }
+    @keyframes recBlink {
+      0%, 100% { filter: brightness(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { filter: brightness(1.14); box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+    }
+    .studio-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(245, 158, 11, 0.5);
+      color: #b45309;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -971,7 +1111,7 @@
     <!-- Header with animated 3D Miss Salma mascot -->
     <header class="panel header">
       <div class="brand">
-        <button id="mascotBtn" type="button" class="mascot-btn" aria-label="اسمع ميس سلمى" title="اضغط لتسمع ميس سلمى">
+        <button id="mascotBtn" type="button" class="mascot-btn" aria-label="اسمع ميس ندى" title="اضغط لتسمع ميس ندى">
           <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
             <!-- Hijab / Scarf frame -->
             <ellipse cx="32" cy="35" rx="22" ry="24" fill="#0ea5e9"/>
@@ -996,7 +1136,7 @@
         </button>
         <div style="min-width:0;">
           <h1 class="brand-title">حُروفِي المَرِحَة <span style="color:var(--coral);">3D</span></h1>
-          <p class="brand-sub">مَعَ مِيس سَلْمَى • اِلْعَبْ وَتَعَلَّمْ!</p>
+          <p class="brand-sub">مَعَ مِيس نَدَى • اِلْعَبْ وَتَعَلَّمْ!</p>
         </div>
       </div>
 
@@ -1007,6 +1147,7 @@
         <div class="stat-pill stat-desktop-only" title="الحروف المتعلمة">
           <span>📚</span><span id="learnedCount">0/28</span>
         </div>
+        <button id="studioOpenBtn" type="button" class="block-btn btn-rose icon-btn" aria-label="استوديو تسجيل صوت ميس ندى" title="استوديو ميس ندى والصوت">🎙️</button>
         <button id="soundToggle" type="button" class="block-btn btn-neutral icon-btn" aria-label="تبديل الصوت">🔊</button>
       </div>
     </header>
@@ -1034,7 +1175,7 @@
     <main id="view-explore" class="animate-pop">
       <div class="teacher-bar">
         <div class="teacher-bubble">
-          <span>دُوس عَلَى أَيّ حَرْف أَوْ عَلَى <strong style="color:var(--amber-dark);">مِيس سَلْمَى</strong>!</span>
+          <span>دُوس عَلَى أَيّ حَرْف أَوْ عَلَى <strong style="color:var(--amber-dark);">مِيس نَدَى</strong>!</span>
           <button id="teacherWelcomeBtn" type="button" class="block-btn btn-amber med-btn" style="padding:5px 12px;font-size:12px;border-radius:999px;white-space:nowrap;">
             🔊 تَرْحِيب
           </button>
@@ -1241,6 +1382,44 @@
     </div>
   </div>
 
+  <!-- Miss Nada Voice Studio & Volume Settings Modal -->
+  <div id="studioModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="modal-card studio-modal-card animate-pop">
+      <button id="closeStudioBtn" type="button" class="block-btn btn-neutral modal-close" aria-label="إغلاق">✕</button>
+
+      <div style="text-align:center;padding-top:6px;">
+        <h2 id="studioTitle" style="margin:0;font-size:21px;font-weight:900;">🎙️ اِسْتُودْيُو مِيس نَدَى</h2>
+        <p style="margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:700;">
+          سَجِّلِي صَوْتِك الحَقِيقِي بُهْدُوء وَبِالعَامِّيَّة المَصْرِيَّة، وَهَيِشْتَغَل أُوفْلَايْن بَدَل الصَّوْت الافْتِرَاضِي!
+        </p>
+      </div>
+
+      <!-- Master Volume Control -->
+      <div class="studio-vol-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:900;">
+          <span>🔉 مُسْتَوَى الصَّوْت العَام</span>
+          <span id="volReadout" style="color:var(--sky-dark);">60%</span>
+        </div>
+        <div class="studio-vol-row">
+          <span style="font-size:16px;">🔈</span>
+          <input id="volumeSlider" type="range" min="10" max="100" step="5" value="60" class="vol-slider" aria-label="مستوى الصوت" />
+          <span style="font-size:16px;">🔊</span>
+          <button id="volTestBtn" type="button" class="block-btn btn-sky med-btn" style="padding:5px 10px;font-size:12px;">جَرِّب</button>
+        </div>
+      </div>
+
+      <div id="studioStatusBanner" class="studio-banner hidden"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;">
+        <span style="color:var(--muted);">📊 المَسَجَّل بِصَوْت مِيس نَدَى:</span>
+        <span id="studioProgress" dir="ltr" class="stat-pill" style="padding:4px 10px;font-size:12px;">0 / 162</span>
+      </div>
+
+      <div id="studioCats" class="studio-cats"></div>
+      <div id="studioList" class="studio-list"></div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. Arabic Alphabet Dataset + Curated Form & Vowel Quiz Data
@@ -1315,7 +1494,7 @@
     // 2. Persistent State + Floating Star Popups
     // =========================================================================
     const STORAGE_KEY = 'hurufi_arabic_game_v3';
-    let state = { stars: 0, learned: [], traced: [], soundOn: true };
+    let state = { stars: 0, learned: [], traced: [], soundOn: true, volume: 0.60 };
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hurufi_arabic_game_v2') || 'null');
@@ -1324,8 +1503,21 @@
         state.learned = Array.isArray(saved.learned) ? saved.learned : [];
         state.traced = Array.isArray(saved.traced) ? saved.traced : [];
         state.soundOn = saved.soundOn !== false;
+        if (typeof saved.volume === 'number' && !Number.isNaN(saved.volume)) {
+          state.volume = Math.max(0.1, Math.min(1, saved.volume));
+        }
       }
     } catch (_) {}
+
+    function syncVolumeToNative() {
+      if (window.AndroidTTS && typeof window.AndroidTTS.setVolume === 'function') {
+        try { window.AndroidTTS.setVolume(state.volume); } catch (_) {}
+      }
+      const slider = document.getElementById('volumeSlider');
+      const readout = document.getElementById('volReadout');
+      if (slider) slider.value = Math.round(state.volume * 100);
+      if (readout) readout.textContent = `${Math.round(state.volume * 100)}%`;
+    }
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -1386,6 +1578,7 @@
       const ctx = getAudioCtx();
       if (!ctx) return;
       try {
+        const scaledVol = Math.max(0.002, volume * state.volume);
         const now = ctx.currentTime + delay;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1393,7 +1586,7 @@
         osc.frequency.setValueAtTime(freq, now);
         if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + duration);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(scaledVol, now + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -1432,7 +1625,7 @@
           filter.type = 'highpass';
           filter.frequency.value = 600;
           const g = ctx.createGain();
-          g.gain.setValueAtTime(0.28, ctx.currentTime);
+          g.gain.setValueAtTime(Math.max(0.002, 0.22 * state.volume), ctx.currentTime);
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
           src.connect(filter);
           filter.connect(g);
@@ -1441,7 +1634,7 @@
           src.stop(ctx.currentTime + 0.1);
         } catch (_) {}
       }
-      playTone(260, 0.07, 'sine', 0, 0.18, 820);
+      playTone(260, 0.07, 'sine', 0, 0.16, 820);
       playTone(1046.5, 0.15, 'triangle', 0.05, 0.08);
     }
 
@@ -1459,7 +1652,7 @@
           filter.frequency.exponentialRampToValueAtTime(2400, ctx.currentTime + 0.09);
           const g = ctx.createGain();
           g.gain.setValueAtTime(0.001, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.02);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.002, 0.06 * state.volume), ctx.currentTime + 0.02);
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
           src.connect(filter);
           filter.connect(g);
@@ -1472,15 +1665,15 @@
     }
 
     function sfxCorrect() {
-      playTone(523.25, 0.13, 'triangle', 0.00, 0.13);
-      playTone(659.25, 0.13, 'triangle', 0.07, 0.13);
-      playTone(783.99, 0.16, 'triangle', 0.14, 0.14);
-      playTone(1046.5, 0.28, 'sine', 0.21, 0.13);
+      playTone(523.25, 0.13, 'triangle', 0.00, 0.12);
+      playTone(659.25, 0.13, 'triangle', 0.07, 0.12);
+      playTone(783.99, 0.16, 'triangle', 0.14, 0.13);
+      playTone(1046.5, 0.28, 'sine', 0.21, 0.12);
     }
 
     function sfxWrong() {
-      playTone(300, 0.11, 'sine', 0.00, 0.095, 200);
-      playTone(230, 0.18, 'triangle', 0.09, 0.085, 165);
+      playTone(300, 0.11, 'sine', 0.00, 0.09, 200);
+      playTone(230, 0.18, 'triangle', 0.09, 0.08, 165);
     }
 
     function sfxStar() {
@@ -1504,7 +1697,7 @@
           filter.Q.value = 1.4;
           const g = ctx.createGain();
           g.gain.setValueAtTime(0.001, t);
-          g.gain.exponentialRampToValueAtTime(0.065 + Math.random() * 0.05, t + 0.008);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.002, (0.06 + Math.random() * 0.045) * state.volume), t + 0.008);
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.06 + Math.random() * 0.04);
           src.connect(filter);
           filter.connect(g);
@@ -1595,6 +1788,7 @@
           try { currentHtmlAudio.pause(); currentHtmlAudio.src = ''; } catch (_) {}
         }
         const a = new Audio(assetPath);
+        a.volume = state.volume;
         currentHtmlAudio = a;
         a.onended = () => {
           if (currentHtmlAudio === a) currentHtmlAudio = null;
@@ -1765,6 +1959,11 @@
     });
 
     window.__handleAndroidBack = function() {
+      const studioModal = document.getElementById('studioModal');
+      if (studioModal && !studioModal.classList.contains('hidden')) {
+        closeStudioModal();
+        return true;
+      }
       const modal = document.getElementById('letterModal');
       if (!modal.classList.contains('hidden')) {
         stopVoice();
@@ -1880,7 +2079,7 @@
 
     function playWelcome() {
       sfxClick();
-      playClip('welcome', mascotBtn, 'يا أهلاً بيك يا بطل! أنا ميس سلمى.');
+      playClip('welcome', mascotBtn, 'يا أهلاً بيك يا بطل! أنا ميس ندى.');
     }
     mascotBtn.addEventListener('click', playWelcome);
     document.getElementById('teacherWelcomeBtn').addEventListener('click', playWelcome);
@@ -2495,10 +2694,304 @@
       sfxClick();
     });
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { stopVoice(); document.getElementById('letterModal').classList.add('hidden'); }
+    // =========================================================================
+    // 12. Miss Nada Voice Studio & Master Volume Control
+    // =========================================================================
+    const STUDIO_CATEGORIES = [
+      { id: 'phrases', label: 'الأساسيات والتشجيع (22)' },
+      { id: 'lw', label: 'الحرف والكلمة (28)' },
+      { id: 'names', label: 'اسم الحرف (28)' },
+      { id: 'words', label: 'الكلمات فقط (28)' },
+      { id: 'quiz', label: 'فين الحرف؟ (28)' },
+      { id: 'balloon', label: 'البالونات (28)' },
+      { id: 'vowels', label: 'الحركات (اختياري)' }
+    ];
+
+    function buildStudioCatalog() {
+      const items = [
+        { key: 'welcome', cat: 'phrases', title: 'رسالة الترحيب', script: 'يا أهلاً بيك يا بطل! أنا ميس ندى. يلا نلعب سوا ونتعلم الحروف!' },
+        { key: 'praise_1', cat: 'phrases', title: 'تشجيع 1', script: 'يا سيدي على الشطارة! برافو عليك!' },
+        { key: 'praise_2', cat: 'phrases', title: 'تشجيع 2', script: 'أيوة كده! شاطر أوي يا حبيبي!' },
+        { key: 'praise_3', cat: 'phrases', title: 'تشجيع 3', script: 'الله عليك! إجابة صح مية في المية!' },
+        { key: 'praise_4', cat: 'phrases', title: 'تشجيع 4', script: 'عاش يا بطل! إنت شاطر خالص!' },
+        { key: 'praise_5', cat: 'phrases', title: 'تشجيع 5', script: 'ممتاز يا عسل! يلا اللي بعده!' },
+        { key: 'praise_6', cat: 'phrases', title: 'تشجيع 6', script: 'برافو برافو! إنت بقيت شاطر أوي!' },
+        { key: 'retry_1', cat: 'phrases', title: 'محاولة تانية 1', script: 'معلش يا حبيبي، جرب تاني كده!' },
+        { key: 'retry_2', cat: 'phrases', title: 'محاولة تانية 2', script: 'قربت خالص! اختار حرف تاني!' },
+        { key: 'retry_3', cat: 'phrases', title: 'محاولة تانية 3', script: 'لأ مش ده، بص كويس وجرب تاني!' },
+        { key: 'retry_4', cat: 'phrases', title: 'محاولة تانية 4', script: 'ولا يهمك، حاول مرة كمان يا بطل!' },
+        { key: 'trace_prompt', cat: 'phrases', title: 'تنبيه الكتابة', script: 'ارسم الحرف بصباعك الأول يا شاطر!' },
+        { key: 'trace_done', cat: 'phrases', title: 'فوز الكتابة', script: 'تسلم إيدك! خطك جميل أوي!' },
+        { key: 'quiz_win', cat: 'phrases', title: 'فوز الاختبار', script: 'برافو عليك يا بطل! خلصت الاختبار وكسبت نجوم كتير!' },
+        { key: 'match_win', cat: 'phrases', title: 'فوز الذاكرة', script: 'يا سلام عليك! لقيت كل الكروت صح!' },
+        { key: 'match_pair', cat: 'phrases', title: 'تطابق كارتين', script: 'صح! لقيتهم مع بعض!' },
+        { key: 'word_prompt', cat: 'phrases', title: 'سؤال الصورة', script: 'بص على الصورة دي.. بتبدأ بحرف إيه؟' },
+        { key: 'order_prompt', cat: 'phrases', title: 'سؤال الترتيب', script: 'كمّل الحروف بالترتيب.. إيه الحرف اللي عليه الدور؟' },
+        { key: 'form_prompt', cat: 'phrases', title: 'سؤال الشكل', script: 'بص على الكلمة دي.. إيه شكل الحرف الناقص؟' },
+        { key: 'vowel_prompt', cat: 'phrases', title: 'سؤال الحركة', script: 'اسمع كويس.. واختار الحركة الصح!' },
+        { key: 'balloon_win', cat: 'phrases', title: 'فوز البالونات', script: 'يا بطل البالونات! فرقعتهم كلهم صح!' },
+        { key: 'balloon_pop_praise', cat: 'phrases', title: 'فرقعة بالونة', script: 'بوب! شاطر أوي يا بطل!' }
+      ];
+
+      LETTERS.forEach((l, i) => {
+        items.push({ key: `l_${i}`, cat: 'lw', title: `${l.char} — ${l.word} ${l.emoji}`, script: `${l.name.replace(/^ال/, '')}، زي ${l.word}!` });
+        items.push({ key: `n_${i}`, cat: 'names', title: `اسم حرف (${l.char})`, script: `حرف ${l.name}` });
+        items.push({ key: `w_${i}`, cat: 'words', title: `${l.emoji} ${l.word}`, script: l.word });
+        items.push({ key: `q_${i}`, cat: 'quiz', title: `سؤال (${l.char})`, script: `فين حرف ${l.name} يا بطل؟` });
+        items.push({ key: `b_${i}`, cat: 'balloon', title: `بالونة (${l.char})`, script: `فرّقع بالونة حرف ${l.name}!` });
+        l.vowels.forEach((v, vi) => {
+          items.push({ key: `v_${i}_${vi}`, cat: 'vowels', title: `${v} (${VOWEL_LABELS[vi]})`, script: `${l.name} ب${VOWEL_LABELS[vi]}: ${v}` });
+        });
+      });
+      return items;
+    }
+
+    const STUDIO_ITEMS = buildStudioCatalog();
+    let studioCat = 'phrases';
+    let customClips = new Set();
+    let recordingKey = null;
+    let recSeconds = 0;
+    let recTimer = null;
+    let armedDeleteKey = null;
+    let armedDeleteTimer = null;
+
+    function hasNativeRecorder() {
+      return !!(window.AndroidTTS && typeof window.AndroidTTS.hasRecorder === 'function' && window.AndroidTTS.hasRecorder());
+    }
+
+    function refreshCustomClips() {
+      customClips = new Set();
+      if (hasNativeRecorder() && typeof window.AndroidTTS.listCustomClips === 'function') {
+        try {
+          const arr = JSON.parse(window.AndroidTTS.listCustomClips() || '[]');
+          if (Array.isArray(arr)) arr.forEach(k => customClips.add(String(k)));
+        } catch (_) {}
+      }
+      const coreCount = STUDIO_ITEMS.filter(it => it.cat !== 'vowels').length;
+      const recordedCore = STUDIO_ITEMS.filter(it => it.cat !== 'vowels' && customClips.has(it.key)).length;
+      const prog = document.getElementById('studioProgress');
+      if (prog) prog.textContent = `${recordedCore} / ${coreCount}`;
+    }
+
+    function showStudioBanner(msg) {
+      const b = document.getElementById('studioStatusBanner');
+      if (!b) return;
+      if (!msg) { b.classList.add('hidden'); b.textContent = ''; }
+      else { b.textContent = msg; b.classList.remove('hidden'); }
+    }
+
+    function stopRecTimer() {
+      clearInterval(recTimer);
+      recTimer = null;
+      recSeconds = 0;
+    }
+
+    function openStudioModal() {
+      stopVoice();
+      refreshCustomClips();
+      syncVolumeToNative();
+      if (!hasNativeRecorder()) {
+        showStudioBanner('ℹ️ التسجيل المباشر شغّال داخل تطبيق الأندرويد (APK) فقط. هنا تقدر تتحكم في الصوت وتسمع المعاينة.');
+      } else {
+        showStudioBanner('');
+      }
+      renderStudioCats();
+      renderStudioList();
+      document.getElementById('studioModal').classList.remove('hidden');
+      sfxClick();
+    }
+
+    function closeStudioModal() {
+      if (recordingKey && hasNativeRecorder()) {
+        try { window.AndroidTTS.cancelRecording(); } catch (_) {}
+      }
+      recordingKey = null;
+      stopRecTimer();
+      stopVoice();
+      document.getElementById('studioModal').classList.add('hidden');
+    }
+
+    function renderStudioCats() {
+      const wrap = document.getElementById('studioCats');
+      wrap.innerHTML = '';
+      STUDIO_CATEGORIES.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `studio-cat-btn ${c.id === studioCat ? 'active' : ''}`;
+        b.textContent = c.label;
+        b.addEventListener('click', () => {
+          studioCat = c.id;
+          sfxClick();
+          renderStudioCats();
+          renderStudioList();
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function formatRecTime(sec) {
+      return `00:${String(sec).padStart(2, '0')}`;
+    }
+
+    function renderStudioList() {
+      const list = document.getElementById('studioList');
+      list.innerHTML = '';
+      const filtered = STUDIO_ITEMS.filter(it => it.cat === studioCat);
+
+      filtered.forEach(it => {
+        const isCustom = customClips.has(it.key);
+        const isRec = recordingKey === it.key;
+        const row = document.createElement('div');
+        row.className = `studio-row ${isCustom ? 'has-custom' : ''}`;
+
+        const info = document.createElement('div');
+        info.className = 'studio-row-info';
+        info.innerHTML = `
+          <div class="studio-row-title">${it.title}</div>
+          <div class="studio-row-script">قولي: «${it.script}»</div>
+          <span class="studio-badge ${isCustom ? 'custom' : ''}">${isCustom ? '🟢 صوت ميس ندى' : '⚪ افتراضي'}</span>
+        `;
+
+        const acts = document.createElement('div');
+        acts.className = 'studio-actions';
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'studio-act-btn btn-sky';
+        playBtn.textContent = '▶️ اسمع';
+        playBtn.disabled = !!recordingKey;
+        playBtn.addEventListener('click', () => {
+          playClip(it.key, playBtn, it.script);
+        });
+
+        const recBtn = document.createElement('button');
+        recBtn.type = 'button';
+        if (isRec) {
+          recBtn.className = 'studio-act-btn btn-rose rec-pulse';
+          recBtn.id = 'activeRecStopBtn';
+          recBtn.textContent = `⏹️ ${formatRecTime(recSeconds)}`;
+          recBtn.addEventListener('click', () => {
+            try { window.AndroidTTS.stopRecording(); } catch (_) {}
+          });
+        } else {
+          recBtn.className = 'studio-act-btn btn-emerald';
+          recBtn.textContent = isCustom ? '🎙️ أعِد' : '🎙️ سجّل';
+          recBtn.disabled = !!recordingKey && !isRec;
+          recBtn.addEventListener('click', () => {
+            if (!hasNativeRecorder()) {
+              showStudioBanner('ℹ️ افتح اللعبة من ملف الـ APK على الموبايل لتسجيل صوت ميس ندى بالمايك.');
+              return;
+            }
+            stopVoice();
+            showStudioBanner('🎙️ جاري التسجيل... اتكلمي بهدوء ووضوح وبعدين دوسي إيقاف.');
+            try { window.AndroidTTS.startRecording(it.key); } catch (_) {}
+          });
+        }
+
+        acts.appendChild(recBtn);
+        acts.appendChild(playBtn);
+
+        if (isCustom && !isRec) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          const armed = armedDeleteKey === it.key;
+          delBtn.className = `studio-act-btn ${armed ? 'btn-rose' : 'btn-neutral'}`;
+          delBtn.textContent = armed ? 'تأكيد؟' : '🗑️';
+          delBtn.title = 'حذف التسجيل والرجوع للافتراضي';
+          delBtn.addEventListener('click', () => {
+            if (armedDeleteKey !== it.key) {
+              armedDeleteKey = it.key;
+              clearTimeout(armedDeleteTimer);
+              armedDeleteTimer = setTimeout(() => { armedDeleteKey = null; renderStudioList(); }, 3500);
+              renderStudioList();
+              return;
+            }
+            armedDeleteKey = null;
+            clearTimeout(armedDeleteTimer);
+            try { window.AndroidTTS.deleteCustomClip(it.key); } catch (_) {}
+            refreshCustomClips();
+            renderStudioList();
+            showStudioBanner('تم حذف التسجيل ورجع الصوت الافتراضي.');
+          });
+          acts.appendChild(delBtn);
+        }
+
+        row.appendChild(info);
+        row.appendChild(acts);
+        list.appendChild(row);
+      });
+    }
+
+    // Native Android recording callbacks
+    window.__onRecordPermission = function(granted, pendingKey) {
+      if (granted && pendingKey) {
+        try { window.AndroidTTS.startRecording(pendingKey); } catch (_) {}
+      } else {
+        showStudioBanner('⚠️ من فضلك اسمح للتطبيق باستخدام الميكروفون لتسجيل صوت ميس ندى.');
+      }
+    };
+
+    window.__onRecordStarted = function(key) {
+      recordingKey = key;
+      recSeconds = 0;
+      clearInterval(recTimer);
+      recTimer = setInterval(() => {
+        recSeconds++;
+        const btn = document.getElementById('activeRecStopBtn');
+        if (btn) btn.textContent = `⏹️ ${formatRecTime(recSeconds)}`;
+      }, 1000);
+      renderStudioList();
+    };
+
+    window.__onRecordSaved = function(key) {
+      recordingKey = null;
+      stopRecTimer();
+      refreshCustomClips();
+      renderStudioList();
+      sfxStar();
+      showStudioBanner('✅ تم حفظ صوت ميس ندى بنجاح! دوسي «اسمع» للتجربة.');
+    };
+
+    window.__onRecordError = function(reason) {
+      recordingKey = null;
+      stopRecTimer();
+      renderStudioList();
+      sfxWrong();
+      if (reason === 'short') {
+        showStudioBanner('⚠️ التسجيل قصير جداً، جربي تسجلي تاني بوضوح.');
+      } else {
+        showStudioBanner('⚠️ حصلت مشكلة في التسجيل، اتأكد من صلاحية المايك وجرّب تاني.');
+      }
+    };
+
+    document.getElementById('studioOpenBtn').addEventListener('click', openStudioModal);
+    document.getElementById('closeStudioBtn').addEventListener('click', closeStudioModal);
+    document.getElementById('studioModal').addEventListener('click', (e) => {
+      if (e.target.id === 'studioModal') closeStudioModal();
     });
 
+    const volSlider = document.getElementById('volumeSlider');
+    volSlider.addEventListener('input', () => {
+      state.volume = Math.max(0.1, Math.min(1, Number(volSlider.value) / 100));
+      saveState();
+      syncVolumeToNative();
+    });
+    document.getElementById('volTestBtn').addEventListener('click', () => {
+      state.soundOn = true;
+      saveState();
+      playClip('welcome', document.getElementById('volTestBtn'), 'يا أهلاً بيك يا بطل! أنا ميس ندى.');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeStudioModal();
+        stopVoice();
+        document.getElementById('letterModal').classList.add('hidden');
+      }
+    });
+
+    syncVolumeToNative();
+    refreshCustomClips();
     updateHeaderStats();
     renderLettersGrid();
   </script>
